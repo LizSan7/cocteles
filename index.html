@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buscador de Cócteles</title>
+    <!-- Bootstrap CSS - Local -->
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/bootstrap-icons.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px 0;
+        }
+        .main-container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            padding: 30px;
+            margin-top: 20px;
+        }
+        .search-section {
+            margin-bottom: 30px;
+        }
+        .cocktail-card {
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        .cocktail-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+        .offline-message {
+            background: #f8d7da;
+            border: 2px solid #f5c6cb;
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            margin-top: 20px;
+        }
+        .offline-icon {
+            font-size: 80px;
+            color: #721c24;
+            margin-bottom: 20px;
+        }
+        .no-signal-img {
+            max-width: 200px;
+            margin: 20px auto;
+            display: block;
+        }
+        .ingredient-list {
+            list-style: none;
+            padding-left: 0;
+        }
+        .ingredient-list li {
+            padding: 5px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .ingredient-list li:last-child {
+            border-bottom: none;
+        }
+        .badge-custom {
+            font-size: 0.9rem;
+            padding: 5px 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="main-container">
+            <h1 class="text-center mb-4">
+                <i class="bi bi-cup-straw"></i> Buscador de Cócteles
+            </h1>
+            
+            <div class="search-section">
+                <div class="row justify-content-center">
+                    <div class="col-md-8">
+                        <div class="input-group input-group-lg">
+                            <input 
+                                type="text" 
+                                class="form-control" 
+                                id="searchInput" 
+                                placeholder="Buscar cóctel... (ej: margarita, mojito)"
+                                aria-label="Buscar cóctel">
+                            <button 
+                                class="btn btn-primary" 
+                                type="button" 
+                                id="searchBtn">
+                                <i class="bi bi-search"></i> Buscar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="loadingSpinner" class="text-center d-none">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Cargando...</span>
+                </div>
+                <p class="mt-2">Buscando cóctel...</p>
+            </div>
+
+            <div id="resultsContainer"></div>
+        </div>
+    </div>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>

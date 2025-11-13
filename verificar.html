@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verificación de Archivos - Cócteles App</title>
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 0;
+        }
+        .container {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .check-item {
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 5px;
+            border-left: 4px solid #28a745;
+            background: #d4edda;
+        }
+        .check-item.error {
+            border-left-color: #dc3545;
+            background: #f8d7da;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="mb-4">🔍 Verificación de App Shell</h1>
+        <p class="lead">Verificando que todos los archivos están correctamente cargados...</p>
+        
+        <div id="results"></div>
+        
+        <div class="mt-4">
+            <a href="index.html" class="btn btn-primary">Ir a la App Principal</a>
+        </div>
+    </div>
+
+    <script>
+        const results = document.getElementById('results');
+        
+        const checks = [
+            { name: 'Bootstrap CSS', url: 'css/bootstrap.min.css' },
+            { name: 'Bootstrap Icons CSS', url: 'css/bootstrap-icons.css' },
+            { name: 'Bootstrap Icons Font', url: 'css/fonts/bootstrap-icons.woff2' },
+            { name: 'Bootstrap JS', url: 'js/bootstrap.bundle.min.js' },
+            { name: 'Main JS', url: 'main.js' },
+            { name: 'Service Worker', url: 'sw.js' },
+            { name: 'Placeholder Image', url: 'images/no-image.svg' }
+        ];
+        
+        async function checkFile(check) {
+            try {
+                const response = await fetch(check.url, { method: 'HEAD' });
+                if (response.ok) {
+                    return { ...check, status: 'ok', size: response.headers.get('content-length') };
+                } else {
+                    return { ...check, status: 'error', message: `HTTP ${response.status}` };
+                }
+            } catch (error) {
+                return { ...check, status: 'error', message: error.message };
+            }
+        }
+        
+        async function runChecks() {
+            results.innerHTML = '<p>Verificando archivos...</p>';
+            
+            const checkResults = await Promise.all(checks.map(checkFile));
+            
+            let html = '';
+            let allOk = true;
+            
+            checkResults.forEach(result => {
+                const cssClass = result.status === 'ok' ? 'check-item' : 'check-item error';
+                const icon = result.status === 'ok' ? 'bien' : 'mal';
+                const sizeInfo = result.size ? ` (${(result.size / 1024).toFixed(2)} KB)` : '';
+                const message = result.status === 'ok' ? 'OK' : result.message;
+                
+                html += `
+                    <div class="${cssClass}">
+                        ${icon} <strong>${result.name}</strong>: ${message}${sizeInfo}
+                        <br><small class="text-muted">${result.url}</small>
+                    </div>
+                `;
+                
+                if (result.status !== 'ok') allOk = false;
+            });
+            
+            if (allOk) {
+                html = '<div class="alert alert-success"><h4> ¡Todo correcto!</h4><p>Todos los archivos del App Shell están presentes.</p></div>' + html;
+            } else {
+                html = '<div class="alert alert-danger"><h4> Hay problemas</h4><p>Algunos archivos no se encontraron.</p></div>' + html;
+            }
+            
+            results.innerHTML = html;
+        }
+        
+        runChecks();
+    </script>
+</body>
+</html>
